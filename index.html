@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MrRobot — Privacy Policy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.7;
+            color: #00FF41;
+            background: #0D0D0D;
+        }
+
+        /* Scanline effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15) 0px,
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Flicker animation */
+        @keyframes flicker {
+            0%, 97%, 100% { opacity: 1; }
+            98% { opacity: 0.8; }
+        }
+
+        .terminal { animation: flicker 4s infinite; }
+
+        .header-art {
+            color: #00FF41;
+            font-size: 10px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            opacity: 0.7;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .prompt {
+            color: #00FF41;
+            opacity: 0.5;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .prompt span { color: #00FF41; opacity: 1; }
+
+        h1 {
+            font-family: 'Share Tech Mono', monospace;
+            color: #00FF41;
+            font-size: 20px;
+            font-weight: normal;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        h1::before { content: "// "; opacity: 0.4; }
+
+        .date {
+            color: rgba(0, 255, 65, 0.4);
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+        .date::before { content: "# "; }
+
+        h2 {
+            font-family: 'Share Tech Mono', monospace;
+            color: #00FF41;
+            font-size: 15px;
+            font-weight: normal;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            padding: 6px 10px;
+            background: rgba(0, 255, 65, 0.05);
+            border-left: 3px solid rgba(0, 255, 65, 0.4);
+        }
+
+        h2::before { content: "> "; opacity: 0.5; }
+
+        p {
+            color: rgba(0, 255, 65, 0.75);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        strong {
+            color: #00FF41;
+            font-weight: normal;
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 12px;
+        }
+
+        ul li {
+            color: rgba(0, 255, 65, 0.7);
+            font-size: 13px;
+            padding: 3px 0 3px 20px;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "[-]";
+            position: absolute;
+            left: 0;
+            color: rgba(0, 255, 65, 0.4);
+            font-size: 11px;
+        }
+
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 15px;
+            padding: 8px;
+            border: 1px solid rgba(0, 255, 65, 0.15);
+        }
+
+        .lang-switch a {
+            margin: 0 8px;
+            text-decoration: none;
+            color: rgba(0, 255, 65, 0.5);
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .lang-switch a:hover,
+        .lang-switch a.active {
+            color: #00FF41;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+        }
+
+        .lang-switch span { color: rgba(0, 255, 65, 0.2); }
+
+        #ru { display: none; }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 255, 65, 0.15);
+            text-align: center;
+        }
+
+        .footer-art {
+            color: rgba(0, 255, 65, 0.2);
+            font-size: 9px;
+            line-height: 1.2;
+            white-space: pre;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background: #00FF41;
+            animation: blink 1s infinite;
+            vertical-align: text-bottom;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Selection */
+        ::selection {
+            background: #00FF41;
+            color: #0D0D0D;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0D0D0D; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 255, 65, 0.3); border-radius: 3px; }
+    </style>
+    <script>
+        function showLang(lang) {
+            document.getElementById('en').style.display = lang === 'en' ? 'block' : 'none';
+            document.getElementById('ru').style.display = lang === 'ru' ? 'block' : 'none';
+            document.querySelectorAll('.lang-switch a').forEach(a => a.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+    </script>
+</head>
+<body>
+<div class="terminal">
+
+<div class="header-art">
+ ███╗   ███╗██████╗     ██████╗  ██████╗ ██████╗  ██████╗ ████████╗
+ ████╗ ████║██╔══██╗    ██╔══██╗██╔═══██╗██╔══██╗██╔═══██╗╚══██╔══╝
+ ██╔████╔██║██████╔╝    ██████╔╝██║   ██║██████╔╝██║   ██║   ██║
+ ██║╚██╔╝██║██╔══██╗    ██╔══██╗██║   ██║██╔══██╗██║   ██║   ██║
+ ██║ ╚═╝ ██║██║  ██║    ██║  ██║╚██████╔╝██████╔╝╚██████╔╝   ██║
+ ╚═╝     ╚═╝╚═╝  ╚═╝    ╚═╝  ╚═╝ ╚═════╝ ╚═════╝  ╚═════╝    ╚═╝
+</div>
+
+<p class="prompt">root@mrrobot:~# <span>cat /etc/privacy-policy.conf</span><span class="cursor"></span></p>
+
+<div class="lang-switch">
+    <a href="#" id="btn-en" class="active" onclick="showLang('en'); return false;">[EN]</a>
+    <span>|</span>
+    <a href="#" id="btn-ru" onclick="showLang('ru'); return false;">[RU]</a>
+</div>
+
+<!-- ENGLISH -->
+<div id="en">
+<h1>PRIVACY POLICY</h1>
+<p class="date">effective_date: 2026-02-21</p>
+
+<h2>1. INTRODUCTION</h2>
+<p>MrRobot ("the App") is a network utility application developed by Igor Boldyrev. This Privacy Policy explains how we handle your information when you use the App.</p>
+
+<h2>2. DATA COLLECTION</h2>
+<p><strong>We do not collect, store, or transmit any personal data.</strong></p>
+<p>The App operates entirely on your device. All configuration data, connection settings, and preferences are stored locally on your device and are never sent to our servers or any third parties.</p>
+
+<h2>3. LOCAL STORAGE</h2>
+<p>The following data is stored locally on your device only:</p>
+<ul>
+    <li>Server connection configurations that you add manually</li>
+    <li>App preferences (language, display settings)</li>
+    <li>Diagnostic logs (stored temporarily for troubleshooting)</li>
+</ul>
+<p>This data never leaves your device unless you explicitly choose to export or share it.</p>
+
+<h2>4. NETWORK ACTIVITY</h2>
+<p>The App establishes encrypted network connections to servers that you configure. We have no access to the content of your network traffic. The App does not intercept, monitor, analyze, or log your browsing activity or network traffic content.</p>
+
+<h2>5. THIRD-PARTY SERVICES</h2>
+<p>The App does not integrate any third-party analytics, advertising, or tracking services. No data is shared with third parties.</p>
+
+<h2>6. CAMERA ACCESS</h2>
+<p>The App may request camera access solely for scanning QR codes to import server configurations. Camera data is processed locally and is never recorded or transmitted.</p>
+
+<h2>7. CHILDREN'S PRIVACY</h2>
+<p>The App does not knowingly collect information from children under 13. The App does not collect any personal information from any user.</p>
+
+<h2>8. DATA SECURITY</h2>
+<p>All data stored by the App is kept in the application's private storage area, protected by the operating system's security mechanisms. Network connections established by the App use encryption protocols.</p>
+
+<h2>9. POLICY UPDATES</h2>
+<p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated effective date.</p>
+
+<h2>10. CONTACT</h2>
+<p>If you have questions about this Privacy Policy, contact us at: <strong>mrrobot.app.support@gmail.com</strong></p>
+</div>
+
+<!-- RUSSIAN -->
+<div id="ru">
+<h1>ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</h1>
+<p class="date">effective_date: 2026-02-21</p>
+
+<h2>1. ВВЕДЕНИЕ</h2>
+<p>MrRobot («Приложение») — сетевая утилита, разработанная Игорем Болдыревым. Настоящая Политика конфиденциальности описывает, как мы обращаемся с вашей информацией при использовании Приложения.</p>
+
+<h2>2. СБОР ДАННЫХ</h2>
+<p><strong>Мы не собираем, не храним и не передаём никаких персональных данных.</strong></p>
+<p>Приложение работает полностью на вашем устройстве. Все данные конфигурации, настройки подключений и предпочтения хранятся локально на вашем устройстве и никогда не отправляются на наши серверы или третьим лицам.</p>
+
+<h2>3. ЛОКАЛЬНОЕ ХРАНИЛИЩЕ</h2>
+<p>На вашем устройстве локально хранятся только следующие данные:</p>
+<ul>
+    <li>Конфигурации подключений к серверам, добавленные вами вручную</li>
+    <li>Настройки приложения (язык, параметры отображения)</li>
+    <li>Диагностические логи (хранятся временно для устранения неполадок)</li>
+</ul>
+<p>Эти данные никогда не покидают ваше устройство, если вы явно не решите экспортировать или поделиться ими.</p>
+
+<h2>4. СЕТЕВАЯ АКТИВНОСТЬ</h2>
+<p>Приложение устанавливает зашифрованные сетевые соединения с серверами, которые вы настраиваете. Мы не имеем доступа к содержимому вашего сетевого трафика. Приложение не перехватывает, не отслеживает, не анализирует и не записывает вашу активность в сети.</p>
+
+<h2>5. СТОРОННИЕ СЕРВИСЫ</h2>
+<p>Приложение не интегрирует никаких сторонних сервисов аналитики, рекламы или отслеживания. Никакие данные не передаются третьим лицам.</p>
+
+<h2>6. ДОСТУП К КАМЕРЕ</h2>
+<p>Приложение может запросить доступ к камере исключительно для сканирования QR-кодов для импорта конфигураций серверов. Данные камеры обрабатываются локально и никогда не записываются и не передаются.</p>
+
+<h2>7. КОНФИДЕНЦИАЛЬНОСТЬ ДЕТЕЙ</h2>
+<p>Приложение не собирает сознательно информацию от детей младше 13 лет. Приложение не собирает никакой личной информации ни от какого пользователя.</p>
+
+<h2>8. БЕЗОПАСНОСТЬ ДАННЫХ</h2>
+<p>Все данные, хранимые Приложением, находятся в защищённой области хранения приложения, защищённой механизмами безопасности операционной системы. Сетевые соединения, устанавливаемые Приложением, используют протоколы шифрования.</p>
+
+<h2>9. ОБНОВЛЕНИЯ ПОЛИТИКИ</h2>
+<p>Мы можем обновлять настоящую Политику конфиденциальности время от времени. Любые изменения будут отражены на этой странице с обновлённой датой вступления в силу.</p>
+
+<h2>10. КОНТАКТЫ</h2>
+<p>Если у вас есть вопросы по данной Политике конфиденциальности, свяжитесь с нами: <strong>mrrobot.app.support@gmail.com</strong></p>
+</div>
+
+<div class="footer">
+<div class="footer-art">
+ ╔══════════════════════════════════════════╗
+ ║  control is an illusion                  ║
+ ║  but privacy is not.                     ║
+ ╚══════════════════════════════════════════╝
+</div>
+</div>
+
+</div>
+</body>
+</html>
